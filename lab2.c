@@ -1,20 +1,16 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int function(int x){
+int function(int x,int div2){
 	x=x-2;
-	x=function(x);
-	return x;
+	div2++;
+	if(x>0)
+		return function(x);
+	else return div2;
 }
 
 int main(){
 	int a=30, i=0;
-	
-	while (a>0){
-		a=function(a);
-		i++;
-	}
-	printf("%d", i);
+	printf("%d", function(a,i));
 	return 0;	
 }
-
